@@ -1,5 +1,13 @@
 <script setup>
-    defineProps(['active', 'url']);
+    defineProps(['active']);
+
+    const emit = defineEmits(['close']);
+
+    document.body.addEventListener('keydown', event => {
+        if(event.key === 'Escape'){
+            emit('close');
+        }
+    });
 </script>
 
 <template>
@@ -8,6 +16,6 @@
         <div class="modal-content">
             <slot></slot>
         </div>
-        <button class="modal-close is-large" aria-label="close" @click="$emit('close')"></button>
+        <button class="modal-close is-large" @click="$emit('close')" aria-label="close"></button>
     </div>
 </template>

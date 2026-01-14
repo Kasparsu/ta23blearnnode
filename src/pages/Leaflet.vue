@@ -2,12 +2,12 @@
 import { ref } from 'vue';
 import LeafletMap from '../components/LeafletMap.vue';
 
-let coords = ref([59.42691, 24.74344]);
+let center = ref([59.4269, 24.7434]);
 let zoom = ref(19);
 </script>
 <template>
-    <button class="button is-primary" @click="coords=[58.378003935892494, 26.727245723399832]">Go to Tartu</button>
-    <input type="range" min="1" max="19" step="1" v-model="zoom">
-    <LeafletMap :center="coords" :zoom="zoom"></LeafletMap>
-    <LeafletMap :center="[59.4332429007378, 24.75129553356808]" :zoom="10"></LeafletMap>
+        <button class="button is-primary" @click="center=[59.41071145958258, 24.60537846324927]">Go To Home</button>
+     <input type="range" min="1" max="19" v-model="zoom">
+        <LeafletMap :center="center" :zoom="zoom"></LeafletMap>
+     <LeafletMap :center="[24.4269, 59.7434]" :zoom="19"></LeafletMap>
 </template>

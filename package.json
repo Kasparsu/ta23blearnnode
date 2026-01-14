@@ -2,13 +2,14 @@
   "name": "learnnode",
   "version": "1.0.0",
   "description": "",
+  "main": "index.js",
   "type": "module",
   "scripts": {
-    "dev": "webpack --mode development",
-    "build": "webpack --mode production",
-    "start": "webpack serve --mode development",
-    "deploy": "npm run build && surge ./dist kaspariscool.surge.sh",
-    "express": "nodemon server.js"
+    "dev": "webpack --mode=development",
+    "build": "webpack --mode=production",
+    "start": "webpack server --mode=development",
+    "deploy": "npm run build && surge ./dist neighborly-curve.surge.sh",
+    "server": "nodemon bin/server.js -w bin/server.js"
   },
   "keywords": [],
   "author": "",
@@ -16,27 +17,24 @@
   "devDependencies": {
     "bulma": "^1.0.2",
     "css-loader": "^7.1.2",
-    "html-webpack-plugin": "^5.6.2",
+    "html-webpack-plugin": "^5.6.3",
     "nodemon": "^3.1.9",
-    "sass": "^1.80.3",
-    "sass-loader": "^16.0.2",
-    "simple-nunjucks-loader": "^3.2.0",
+    "sass": "^1.80.6",
+    "sass-loader": "^16.0.3",
     "style-loader": "^4.0.0",
     "surge": "^0.24.6",
     "vue": "^3.5.13",
     "vue-loader": "^17.4.2",
     "vue-template-compiler": "^2.7.16",
-    "webpack": "^5.95.0",
+    "webpack": "^5.96.1",
     "webpack-cli": "^5.1.4",
     "webpack-dev-server": "^5.1.0"
   },
   "dependencies": {
     "axios": "^1.7.9",
-    "body-parser": "^2.2.0",
     "cheerio": "^1.0.0",
     "express": "^5.1.0",
     "leaflet": "^1.9.4",
-    "md5": "^2.3.0",
     "vue-router": "^4.5.0",
     "ws": "^8.18.1"
   }

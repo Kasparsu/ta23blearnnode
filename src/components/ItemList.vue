@@ -3,7 +3,7 @@ defineProps(['items', 'title']);
 </script>
 
 <template>
-    <h1>{{ title }}</h1>
+    <h3>{{ title }}</h3>
     <ul>
         <li v-for="item in items" :key="item.id">
             {{ item.name }}

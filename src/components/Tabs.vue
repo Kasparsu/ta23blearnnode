@@ -1,21 +1,18 @@
 <script setup>
-import { ref } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
 
-defineProps(['items']);
-let emit = defineEmits(['change']);
-let active = ref(0);
+const router = useRouter();
+const route = useRoute();
 
-function setActive(key){
-    active.value = key;
-    emit('change', key);
-}
+console.log(router.getRoutes(), route);
+
 
 </script>
 <template>
     <div class="tabs is-centered">
         <ul>
-            <li :class="{'is-active': active === key}" v-for="(item,key) in items" @click="setActive(key)">
-                <a>{{ item }}</a>
+            <li v-for="(item,key) in $router.getRoutes()" :class="{'is-active': item.path === $route.path}" >
+                <RouterLink :to="item.path">{{ item.name }}</RouterLink>
             </li>
         </ul>
     </div>

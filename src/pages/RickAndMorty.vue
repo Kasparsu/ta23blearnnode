@@ -1,25 +1,38 @@
 <script setup>
+
 import axios from 'axios';
 import { onMounted, ref } from 'vue';
 import CharacterCard from '../components/CharacterCard.vue';
-import PagedPagination from '../components/PagedPagination.vue';
+import SimplePagination from '../components/SimplePagination.vue';
+import Pagination from '../components/Pagination.vue';
 
-let characters = ref([]);
-let pagination = ref({});
-let currentPage = ref(1);
-let searchValue = ref('');
+const characters = ref([]);
+const info = ref({});
+const currentPage = ref(1);
+const searchValue = ref('');
+const error = ref('');
 let searchTimeout = null;
-await page(currentPage.value);
+
+
+await getCharacters('https://rickandmortyapi.com/api/character');
+
 
 async function getCharacters() {
-    let response = await axios.get('https://rickandmortyapi.com/api/character',{
-        params: {
-            page: currentPage.value,
-            name: searchValue.value
-        }
-    });
-    characters.value = response.data.results;
-    pagination.value = response.data.info;
+    try {
+        let response = await axios.get('https://rickandmortyapi.com/api/character', {
+            params: {
+                page: currentPage.value,
+                name: searchValue.value,
+            }
+        });
+        console.log(response.data);
+        characters.value.push(...response.data.results);
+        info.value = response.data.info;
+    } catch(err) {
+        console.log(err);
+        error.value = 'No results found';
+        info.value = null;
+    }
 }
 
 async function next() {
@@ -40,27 +53,41 @@ async function page(page) {
 async function search(){
     clearTimeout(searchTimeout);
     searchTimeout = setTimeout(async () => {
+        error.value='';
+        currentPage.value = 1;
+        characters.value = [];
         await getCharacters();
-    }, 750);
+    }, 1000);
+
 }
 
-</script>
+onMounted(() => {
+    document.addEventListener('scroll', () => {
+        if(window.scrollY + window.innerHeight > document.body.clientHeight - 300 ) {
+            next();
+        }
+    })
+    
+});
 
+</script>
 <template>
     <div class="field has-addons">
         <div class="control is-expanded">
-            <input class="input" type="text" placeholder="Search..." @input="search" v-model="searchValue">
+            <input @input="search" v-model="searchValue" class="input" type="text" placeholder="Find character">
         </div>
         <div class="control">
-            <button class="button is-info" @click="search">
+            <button @click="search" class="button is-info">
                 Search
             </button>
         </div>
     </div>
-    <PagedPagination :current="currentPage" :pagination="pagination" @next="next" @prev="prev" @page="page"></PagedPagination>
+
+   
     <div class="columns is-multiline">
-        <div class="column is-one-quarter" v-for="character in characters">
+        <div v-for="character in characters" class="column is-one-quarter">
             <CharacterCard :character="character"></CharacterCard>
         </div>
     </div>
+    <h1 v-if="error" class="is-size-1">{{ error }}</h1>
 </template>
