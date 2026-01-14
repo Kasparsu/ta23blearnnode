@@ -1,12 +1,13 @@
 <script setup>
 import { ref } from 'vue';
-import RouterTabs from './components/RouterTabs.vue';
+import Tabs from './components/Tabs.vue';
 
 
 </script>
+
 <template>
-    <RouterTabs></RouterTabs>
-    <div class="container" v-if="$route.meta.container === undefined">
+    <Tabs></Tabs>
+    <div class="container" v-if="$route.meta.container !== false">
         <section class="section">
             <Suspense>
                 <RouterView></RouterView>
@@ -17,3 +18,6 @@ import RouterTabs from './components/RouterTabs.vue';
         <RouterView></RouterView>
     </Suspense>
 </template>
+
+<style>
+</style>

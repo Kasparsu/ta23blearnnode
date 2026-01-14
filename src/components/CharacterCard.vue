@@ -1,7 +1,6 @@
 <script setup>
-    defineProps(['character']);
+defineProps(['character']);
 </script>
-
 <template>
     <div class="card">
         <header class="card-header">
@@ -17,12 +16,12 @@
                 <table>
                     <tbody>
                         <tr>
-                            <th>Gender</th>
-                            <td>{{ character.gender }}</td>
-                        </tr>
-                        <tr>
                             <th>Status</th>
                             <td>{{ character.status }}</td>
+                        </tr>
+                        <tr>
+                            <th>Gender</th>
+                            <td>{{ character.gender }}</td>
                         </tr>
                         <tr>
                             <th>Species</th>
@@ -46,10 +45,8 @@
         </div>
     </div>
 </template>
-
-
 <style scoped>
- .card {
+.card {
     min-height: 100%;
- }
+}
 </style>
