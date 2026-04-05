@@ -1,29 +1,62 @@
 <script setup>
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
+
 import { onMounted, useId, watch } from 'vue';
 
-let { center, zoom } = defineProps(['center', 'zoom']);
+const props = defineProps({
+ center: Array,
+ zoom: Number,
+ marker: {
+  type: Array,
+  default: null,
+ },
+ polygon: {
+  type: Array,
+  default: null,
+ },
+});
 
 let id = 'map-' + useId();
+
 let map;
+
 onMounted(() => {
-    console.log(document.getElementById(id));
 
-    map = L.map(id).setView(center, zoom);
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-    }).addTo(map);
+ map = L.map(id).setView(props.center, props.zoom);
+
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+
+  maxZoom: 19,
+
+  attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+
+ }).addTo(map);
+
+ if (props.marker) {
+  L.marker(props.marker).addTo(map).bindPopup('Kodu');
+ }
+
+ if (props.polygon?.length) {
+  L.polygon(props.polygon).addTo(map).bindPopup('Kodu ala');
+ }
+
 });
 
-watch(() => center, (newCenter, oldCenter) => {
-    console.log(newCenter, oldCenter);
-    map.panTo(newCenter);
-});
-watch(() => zoom, newZoom => {
-    map.setZoom(newZoom);
-});
+watch(() => props.center, newCenter => {
+
+ if (map) {
+  map.panTo(newCenter);
+ }
+
+ });
+watch(() => props.zoom, newZoom => {
+
+ if (map) {
+  map.setZoom(Number(newZoom));
+ }
+
+ });
 </script>
 <template>
      <div :id="id"></div>
